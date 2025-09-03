@@ -207,9 +207,10 @@ def run_validation(model, validation_ds, tokenizer_src, tokenizer_tgt, max_len,
 
 def train_model(config):
     # Device selection (same logic as your earlier script)
-    device = "cuda" if torch.cuda.is_available() else ("mps" if (hasattr(torch, "has_mps") and torch.has_mps) or torch.backends.mps.is_available() else "cpu")
+    #device = "cuda" if torch.cuda.is_available() else ("mps" if (hasattr(torch, "has_mps") and torch.has_mps) or torch.backends.mps.is_available() else "cpu")
+    #print("Using device:", device)
+    device = torch.device('cuda')
     print("Using device:", device)
-    device = torch.device(device)
 
     # Default sequential encoder graph if not provided
     N = config['num_layers']
